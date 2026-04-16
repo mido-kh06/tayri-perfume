@@ -1,0 +1,436 @@
+/* LUXORA PERFUME - CSS FOUNDATION */
+
+:root {
+    /* Color System */
+    --bg-primary: #F9F6EE;
+    --text-primary: #1A1A1A;
+    --accent-luxury: #C5A059;
+    --text-secondary: #8C8C8C;
+    --white: #FFFFFF;
+    --gold-darker: #AD8C4B;
+    
+    /* Fonts */
+    --font-heading: 'Playfair Display', serif;
+    --font-logo: 'Cinzel', serif;
+    --font-body: 'Montserrat', sans-serif;
+    
+    /* Spacing & Transitions */
+    --transition-smooth: 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    --section-padding: 120px 5%;
+    --container-width: 1200px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    line-height: 1.7;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: var(--transition-smooth);
+}
+
+ul {
+    list-style: none;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+/* --- Layout Components --- */
+
+.container {
+    max-width: var(--container-width);
+    margin: 0 auto;
+    width: 100%;
+}
+
+.section {
+    padding: var(--section-padding);
+}
+
+.btn-gold {
+    display: inline-block;
+    background-color: var(--accent-luxury);
+    color: var(--white);
+    padding: 18px 45px;
+    border: none;
+    border-radius: 2px;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 3px;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+.btn-gold:hover {
+    background-color: var(--gold-darker);
+    transform: translateY(-3px);
+    box-shadow: 0 15px 30px rgba(197, 160, 89, 0.2);
+}
+
+/* --- Navigation --- */
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 40px 8%;
+    position: fixed;
+    width: 100%;
+    z-index: 1000;
+    transition: var(--transition-smooth);
+}
+
+.logo {
+    font-family: var(--font-logo);
+    font-size: 2.2rem;
+    font-weight: 400;
+    color: var(--text-primary);
+    letter-spacing: 5px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 50px;
+}
+
+.nav-links a {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    position: relative;
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background-color: var(--accent-luxury);
+    transition: var(--transition-smooth);
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+.nav-links a:hover {
+    color: var(--accent-luxury);
+}
+
+/* --- Hero Section --- */
+
+.hero {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+.hero-content {
+    flex: 0.8;
+    z-index: 2;
+}
+
+.hero-content h1 {
+    font-size: 5rem;
+    margin-bottom: 25px;
+    line-height: 1.05;
+    font-weight: 400;
+}
+
+.hero-content p {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    margin-bottom: 50px;
+    max-width: 500px;
+    letter-spacing: 0.5px;
+}
+
+.hero-image {
+    flex: 1.2;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.hero-image img {
+    height: 85%;
+    width: 100%;
+    object-fit: cover;
+    border-radius: 4px;
+    box-shadow: -20px 20px 60px rgba(0,0,0,0.05);
+}
+
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+/* --- Featured Perfumes --- */
+
+.featured-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+    margin-top: 60px;
+}
+
+.perfume-card {
+    background: transparent;
+    transition: var(--transition-smooth);
+    padding-bottom: 20px;
+}
+
+.card-img {
+    background: #EFECE4;
+    padding: 40px;
+    margin-bottom: 20px;
+    border-radius: 2px;
+    position: relative;
+    overflow: hidden;
+}
+
+.card-img img {
+    transition: transform 0.5s ease;
+}
+
+.perfume-card:hover .card-img img {
+    transform: scale(1.05);
+}
+
+.card-info {
+    text-align: center;
+}
+
+.card-info h3 {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+}
+
+.card-info .desc {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+}
+
+.card-info .price {
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+    display: block;
+}
+
+/* --- About Brand --- */
+
+.about {
+    background-color: #F3F0E6;
+    display: flex;
+    align-items: center;
+    gap: 80px;
+}
+
+.about-text {
+    flex: 1;
+}
+
+.about-text h2 {
+    font-size: 3rem;
+    margin-bottom: 30px;
+}
+
+.about-text p {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+}
+
+/* --- Collections --- */
+
+.collections-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 40px;
+}
+
+.collection-item {
+    position: relative;
+    height: 400px;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.collection-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.collection-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(26, 26, 26, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition-smooth);
+}
+
+.collection-overlay h4 {
+    color: var(--white);
+    font-size: 2rem;
+    text-transform: uppercase;
+    border-bottom: 2px solid transparent;
+    padding-bottom: 10px;
+    transition: var(--transition-smooth);
+}
+
+.collection-item:hover img {
+    transform: scale(1.1);
+}
+
+.collection-item:hover .collection-overlay {
+    background: rgba(197, 160, 89, 0.6);
+}
+
+.collection-item:hover h4 {
+    border-color: var(--white);
+}
+
+/* --- Testimonials --- */
+
+.testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.testimonial-card {
+    padding: 40px;
+    background: #FFFFFF;
+    border-radius: 4px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+}
+
+.testimonial-card p {
+    font-style: italic;
+    color: var(--text-secondary);
+    margin-bottom: 20px;
+}
+
+.testimonial-card span {
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+}
+
+/* --- Newsletter --- */
+
+.newsletter {
+    text-align: center;
+    background-color: var(--bg-primary);
+    border-top: 1px solid #E5E5E5;
+    border-bottom: 1px solid #E5E5E5;
+}
+
+.newsletter h2 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+}
+
+.newsletter-form {
+    display: flex;
+    max-width: 600px;
+    margin: 40px auto 0;
+    gap: 10px;
+}
+
+.newsletter-form input {
+    flex: 1;
+    padding: 15px 25px;
+    border: 1px solid #D5D5D5;
+    background: transparent;
+    outline: none;
+    font-family: inherit;
+}
+
+/* --- Footer --- */
+
+footer {
+    padding: 60px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.9rem;
+}
+
+.footer-links {
+    display: flex;
+    gap: 30px;
+}
+
+.footer-logo {
+    font-family: var(--font-heading);
+    font-weight: 700;
+}
+
+/* --- Responsive --- */
+
+@media (max-width: 968px) {
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        height: auto;
+        padding-top: 150px;
+    }
+    
+    .hero-content h1 {
+        font-size: 3rem;
+    }
+    
+    .hero-content p {
+        margin: 0 auto 40px;
+    }
+    
+    .nav-links {
+        display: none;
+    }
+    
+    .about {
+        flex-direction: column;
+    }
+    
+    .collections-grid {
+        grid-template-columns: 1fr;
+    }
+}
